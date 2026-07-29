@@ -1,6 +1,16 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+
 public class SplitwiseApp {
+
+    // Add Friend Method
+    public static void addFriend(Scanner input, ArrayList<String> friends) {
+        System.out.print("Friend name: ");
+        String friendName = input.nextLine();
+        friends.add(friendName);
+        System.out.println("Added " + friendName + ".");
+    }
+
     public static void main(String[] args) {
 
         System.out.println("=== Splitwise Console ===");
@@ -25,36 +35,32 @@ public class SplitwiseApp {
 
             switch (choice) {
 
-                case 1 -> {
+                case 1:
+
                     if (friends.isEmpty()) {
                         System.out.println("No friends yet. Add friends first (option 2).");
+                        break;
                     }
-                    else {
-                        System.out.print("Who paid? ");
-                        String payerName = input.nextLine();
 
-                        System.out.print("Total amount (₹): ");
-                        double totalAmount = input.nextDouble();
-                        input.nextLine();
+                    System.out.print("Who paid? ");
+                    String payerName = input.nextLine();
 
-                        int numFriends = friends.size();
-                        double share = totalAmount / numFriends;
+                    System.out.print("Total amount (₹)? ");
+                    double totalAmount = input.nextDouble();
+                    input.nextLine();
 
-                        System.out.printf("%s paid ₹%.2f%n", payerName, totalAmount);
-                        System.out.printf("Each person pays: %.2f%n", share);
-                    }
-                }
-                case 2 -> {
+                    int numFriends = friends.size();
+                    double share = totalAmount / numFriends;
 
-                    System.out.print("Friend name: ");
-                String friendName = input.nextLine();
+                    System.out.printf("%s paid ₹%.2f%n", payerName, totalAmount);
+                    System.out.printf("Each person pays: %.2f%n", share);
+                    break;
 
-                friends.add(friendName);
+                case 2:
+                    addFriend(input, friends);
+                    break;
 
-                System.out.println("Added " + friendName + ".");
-
-            }
-                case 3-> {
+                case 3:
 
                     if (friends.isEmpty()) {
                         System.out.println("No friends yet.");
@@ -64,15 +70,14 @@ public class SplitwiseApp {
                             System.out.println("- " + name);
                         }
                     }
-                }
-                case 0-> {
+                    break;
 
+                case 0:
                     System.out.println("Goodbye!");
                     input.close();
-                }
+                    return;
 
-                default->
-
+                default:
                     System.out.println("Invalid choice.");
             }
         }
