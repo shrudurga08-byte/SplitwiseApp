@@ -7,8 +7,11 @@ public class SplitwiseApp {
     public static void addFriend(Scanner input, ArrayList<Friend> friends) {
         System.out.print("Friend name: ");
         String friendName = input.nextLine();
+
+        Friend friend = new Friend(friendName);
         friends.add(new Friend(friendName));
-        System.out.println("Added " + friendName + ".");
+
+        System.out.println("Added " + friend.getName() + "(id"+ friend.getId()+").");
     }
 
     public static void main(String[] args) {
@@ -75,7 +78,7 @@ public class SplitwiseApp {
                     } else {
                         System.out.println("Friends:");
                         for (Friend friend: friends) {
-                            System.out.println("- " + friend.getName());
+                            System.out.println("- " + friend.getId()+":"+friend.getName());
                         }
                     }
                 }
