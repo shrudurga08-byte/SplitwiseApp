@@ -12,9 +12,9 @@ public class SplitwiseApp {
         String friendName = input.nextLine();
 
         Friend friend = new Friend(friendName);
-        friends.add(new Friend(friendName));
+        friends.add((friend));
 
-        System.out.println("Added " + friend.getName() + "(id"+ friend.getId()+").");
+        System.out.println(FriendDisplay.addedMessage(friend));
     }
 
     public static void main(String[] args) {
@@ -81,7 +81,7 @@ public class SplitwiseApp {
                     } else {
                         System.out.println("Friends:");
                         for (Friend friend: friends) {
-                            System.out.println("- " + friend.getId()+":"+friend.getName());
+                            System.out.println(FriendDisplay.listLine(friend));
                         }
                     }
                 }
@@ -95,6 +95,16 @@ public class SplitwiseApp {
                 default->
                     System.out.println("Invalid choice.");
             }
+        }
+    }
+    private static class FriendDisplay {
+
+        static String listLine(Friend friend) {
+            return "- %d: %s".formatted(friend.getId(), friend.getName());
+        }
+
+        static String addedMessage(Friend friend) {
+            return "Added %s (id %d).".formatted(friend.getName(), friend.getId());
         }
     }
 }
