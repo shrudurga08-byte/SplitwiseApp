@@ -35,30 +35,34 @@ public class SplitwiseApp {
 
             switch (choice) {
 
-                case 1-> {
+                case 1 -> {
 
                     if (friends.isEmpty()) {
                         System.out.println("No friends yet. Add friends first (option 2).");
                         break;
-                    } else {
-                        System.out.print("Who paid? ");
-                        String payerName = input.nextLine();
-
-                        System.out.print("Total amount (₹)? ");
-                        double totalAmount = input.nextDouble();
-                        input.nextLine();
-
-                        int numFriends = friends.size();
-
-                        Expense expense = new Expense(payerName,totalAmount);
-                        double perPersonShare = expense.getAmount() / numFriends;
-
-                        System.out.printf("%s paid ₹%.2f%n",
-                              expense.getPayerName(),
-                              expense.getAmount());
-                        System.out.printf("Each person pays: %.2f%n",
-                                perPersonShare);
                     }
+
+                    System.out.print("Who paid? ");
+                    String payerName = input.nextLine();
+
+                    System.out.print("Total amount (₹)? ");
+                    double totalAmount = input.nextDouble();
+                    input.nextLine();
+
+                    ExpenseLine line = new ExpenseLine(payerName, totalAmount);
+
+                    int numFriends = friends.size();
+                    double perPersonShare = line.amount() / numFriends;
+
+                    String expenseLine = "%s paid ₹%.2f".formatted(
+                            line.payerName(),
+                            line.amount());
+
+                    String shareLine = "Each person pays: %.2f".formatted(
+                            perPersonShare);
+
+                    System.out.println(expenseLine);
+                    System.out.println(shareLine);
                 }
 
                 case 2 ->
