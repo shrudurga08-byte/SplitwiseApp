@@ -49,10 +49,15 @@ public class SplitwiseApp {
                         input.nextLine();
 
                         int numFriends = friends.size();
-                        double share = totalAmount / numFriends;
 
-                        System.out.printf("%s paid ₹%.2f%n", payerName, totalAmount);
-                        System.out.printf("Each person pays: %.2f%n", share);
+                        Expense expense = new Expense(payerName,totalAmount);
+                        double perPersonShare = expense.getAmount() / numFriends;
+
+                        System.out.printf("%s paid ₹%.2f%n",
+                              expense.getPayerName(),
+                              expense.getAmount());
+                        System.out.printf("Each person pays: %.2f%n",
+                                perPersonShare);
                     }
                 }
 
